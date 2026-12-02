@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1000" fill="none">
+  <defs>
+    <linearGradient id="background" x1="30" y1="0" x2="720" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#11133D"/>
+      <stop offset=".54" stop-color="#4C1D95"/>
+      <stop offset="1" stop-color="#9D174D"/>
+    </linearGradient>
+    <radialGradient id="stage-light" cx="0" cy="0" r="1" gradientTransform="matrix(0 540 -340 0 380 465)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDE68A" stop-opacity=".7"/>
+      <stop offset=".4" stop-color="#F472B6" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#F472B6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="80" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDE68A"/>
+      <stop offset=".5" stop-color="#fff7d6"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#background)" d="M0 0h760v1000H0z"/>
+  <path fill="url(#stage-light)" d="M0 0h760v1000H0z"/>
+  <path d="M52 56h656v888H52z" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+  <path d="M85 0 255 535M675 0 505 535" stroke="#fff" stroke-opacity=".1" stroke-width="52"/>
+  <circle cx="380" cy="502" r="215" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
+  <circle cx="380" cy="502" r="176" stroke="#FDE68A" stroke-opacity=".36" stroke-width="2"/>
+  <path d="M80 86h34" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+  <text x="128" y="93" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="800" letter-spacing="4">VOTERRA PRESENTS</text>
+  <text x="80" y="208" fill="#FDE68A" font-family="Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="5">PENCARIAN BAKAT • SURABAYA</text>
+  <text x="76" y="302" fill="#fff" font-family="Arial,sans-serif" font-size="76" font-weight="900" letter-spacing="-3">SURABAYA</text>
+  <text x="80" y="379" fill="#fff" font-family="Arial,sans-serif" font-size="62" font-weight="900" letter-spacing="-2">MENCARI</text>
+  <text x="76" y="466" fill="#fff" font-family="Arial,sans-serif" font-size="88" font-weight="900" letter-spacing="-4">BAKAT</text>
+  <path d="M80 496h340" stroke="url(#gold)" stroke-width="4"/>
+  <path d="M348 581a32 32 0 0 1 64 0v92a32 32 0 0 1-64 0v-92Z" fill="#FFF7D6"/>
+  <path d="M333 656v17a47 47 0 0 0 94 0v-17m-47 64v54m-40 0h80" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M0 855c76-44 152-43 228 0v145H0V855Zm532 0c76-43 152-44 228 0v145H532V855Z" fill="#090B24" fill-opacity=".72"/>
+  <circle cx="101" cy="839" r="30" fill="#090B24"/>
+  <circle cx="191" cy="824" r="38" fill="#090B24"/>
+  <circle cx="567" cy="824" r="38" fill="#090B24"/>
+  <circle cx="659" cy="839" r="30" fill="#090B24"/>
+  <path d="M58 943h644" stroke="url(#gold)" stroke-opacity=".8" stroke-width="3"/>
+  <text x="80" y="907" fill="#fff" font-family="Arial,sans-serif" font-size="15" font-weight="800" letter-spacing="3">PANGGUNG BAKATMU DIMULAI DI SINI</text>
+  <text x="80" y="972" fill="#FDE68A" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="3">PILIH • DUKUNG • RAYAKAN</text>
+</svg>

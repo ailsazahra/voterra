@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1000" fill="none">
+  <defs>
+    <linearGradient id="background" x1="30" y1="0" x2="720" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172A"/>
+      <stop offset=".52" stop-color="#312E81"/>
+      <stop offset="1" stop-color="#164E63"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="matrix(0 450 -320 0 380 520)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67E8F9" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#67E8F9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="trophy" x1="300" y1="460" x2="460" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF4C2"/>
+      <stop offset=".48" stop-color="#FBBF24"/>
+      <stop offset="1" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#background)" d="M0 0h760v1000H0z"/>
+  <path fill="url(#light)" d="M0 0h760v1000H0z"/>
+  <path d="M52 56h656v888H52z" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+  <path d="M80 86h34" stroke="#67E8F9" stroke-width="4" stroke-linecap="round"/>
+  <text x="128" y="93" fill="#A5F3FC" font-family="Arial,sans-serif" font-size="16" font-weight="800" letter-spacing="4">VOTERRA • PRATINJAU</text>
+  <text x="80" y="230" fill="#fff" font-family="Arial,sans-serif" font-size="68" font-weight="900" letter-spacing="-2">PANGGUNG</text>
+  <text x="80" y="307" fill="#fff" font-family="Arial,sans-serif" font-size="70" font-weight="900" letter-spacing="-2">PENGHARGAAN</text>
+  <text x="82" y="352" fill="#A5F3FC" font-family="Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="4">HASIL PILIHAN PUBLIK</text>
+  <path d="M0 790c152-78 269-70 380-20 111 50 228 58 380-20v250H0V790Z" fill="#020617" fill-opacity=".72"/>
+  <path d="M275 580h210v180H275z" fill="#334155"/>
+  <path d="M300 547h160v170c0 61-35 104-80 104s-80-43-80-104V547Z" fill="url(#trophy)"/>
+  <path d="M300 572h-54v28c0 44 24 68 64 72m150-100h54v28c0 44-24 68-64 72" stroke="url(#trophy)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M380 821v46m-55 0h110m-130 25h150" stroke="url(#trophy)" stroke-width="16" stroke-linecap="round"/>
+  <path d="m380 584 12 27 29 2-22 18 7 28-26-15-26 15 7-28-22-18 29-2 12-27Z" fill="#fff8dc"/>
+  <text x="80" y="906" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="800" letter-spacing="3">DATA CONTOH • BUKAN HASIL NYATA</text>
+</svg>
