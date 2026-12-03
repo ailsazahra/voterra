@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/useAuth'
+import { getEventPosterUrl } from '../../lib/eventPoster'
 
 type Event = {
   id: string
@@ -98,6 +99,7 @@ export default function Results() {
   const countdownTarget = eventIsActive ? event?.end_at ?? null : startPending ? event?.start_at ?? null : null
   const countdown = getCountdownParts(countdownTarget, now)
   const votePath = event ? `/events/${event.id}` : '/catalog'
+  const posterUrl = event ? getEventPosterUrl(event) : null
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 md:py-14">
@@ -150,9 +152,9 @@ export default function Results() {
             </div>
           </div>
         </div>
-        {event?.poster_url && (
+        {event && posterUrl && (
           <img
-            src={event.poster_url}
+            src={posterUrl}
             alt={`Poster ${event.title}`}
             className="hidden aspect-[3/4] max-h-72 w-full rounded-2xl object-cover shadow-xl lg:block"
           />

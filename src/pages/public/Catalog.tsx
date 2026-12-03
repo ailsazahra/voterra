@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
+import { getEventPosterUrl } from '../../lib/eventPoster'
 
 type VotingEvent = {
   id: string
@@ -140,14 +141,16 @@ export default function Catalog() {
         )}
         <div className="event-grid">
           {filteredEvents.map(event => {
-            const hasPhotoPoster = event.poster_url?.toLowerCase().endsWith('.jpg') ?? false
+            const posterUrl = getEventPosterUrl(event)
+            const hasPhotoPoster = posterUrl?.toLowerCase().endsWith('.jpg') ?? false
+            const hasArtworkPoster = posterUrl?.toLowerCase().endsWith('.png') ?? false
             return (
               <article key={event.id} className="event-card">
                 <div className="event-art">
-                  {event.poster_url && (
-                    <img className="event-art-poster" src={event.poster_url} alt="" aria-hidden="true" />
+                  {posterUrl && (
+                    <img className="event-art-poster" src={posterUrl} alt="" aria-hidden="true" />
                   )}
-                  <span className={`event-art-shade ${hasPhotoPoster ? 'event-art-shade-photo' : ''}`} aria-hidden="true" />
+                  <span className={`event-art-shade ${hasPhotoPoster ? 'event-art-shade-photo' : hasArtworkPoster ? 'event-art-shade-artwork' : ''}`} aria-hidden="true" />
                   {hasPhotoPoster && (
                     <div className="event-art-photo-copy" aria-hidden="true">
                       <span>VOTERRA AWARDS</span>
