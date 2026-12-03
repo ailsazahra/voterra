@@ -16,6 +16,8 @@ type VotingEvent = {
 }
 type EventFilter = 'all' | 'active' | 'upcoming' | 'closed'
 
+const EVENTS_PER_PAGE = 6
+
 const getEventFilter = (event: VotingEvent, now: number): Exclude<EventFilter, 'all'> => {
   if (event.status === 'closed' || (event.end_at && Date.parse(event.end_at) <= now)) return 'closed'
   if (event.status === 'active' && (!event.start_at || Date.parse(event.start_at) <= now)) return 'active'
@@ -44,6 +46,7 @@ export default function Catalog() {
   const [filter, setFilter] = useState<EventFilter>('all')
   const [search, setSearch] = useState('')
   const [now, setNow] = useState(0)
+  const [page, setPage] = useState(1)
 
   useEffect(() => {
     let active = true
@@ -71,6 +74,15 @@ export default function Catalog() {
       event.description?.toLocaleLowerCase('id-ID').includes(query)
     return matchesFilter && matchesSearch
   })
+
+  const totalPages = Math.ceil(filteredEvents.length / EVENTS_PER_PAGE)
+  const safePage = Math.min(page, Math.max(totalPages, 1))
+  const visibleEvents = filteredEvents.slice((safePage - 1) * EVENTS_PER_PAGE, safePage * EVENTS_PER_PAGE)
+
+  const changePage = (nextPage: number) => {
+    setPage(nextPage)
+    document.getElementById('events')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   return (
     <div>
@@ -113,7 +125,10 @@ export default function Catalog() {
           <label className="search-box">
             <span className="sr-only">Cari event</span>
             <span aria-hidden="true">⌕</span>
-            <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Cari nama event..." />
+            <input value={search} onChange={event => {
+              setSearch(event.target.value)
+              setPage(1)
+            }} placeholder="Cari nama event..." />
           </label>
         </div>
 
@@ -124,7 +139,10 @@ export default function Catalog() {
             ['upcoming', 'Akan datang'],
             ['closed', 'Selesai'],
           ] as const).map(([value, label]) => (
-            <button key={value} onClick={() => setFilter(value)} className={`filter-chip ${filter === value ? 'filter-chip-active' : ''}`}>
+            <button key={value} onClick={() => {
+              setFilter(value)
+              setPage(1)
+            }} className={`filter-chip ${filter === value ? 'filter-chip-active' : ''}`}>
               {label}
             </button>
           ))}
@@ -140,7 +158,7 @@ export default function Catalog() {
           </div>
         )}
         <div className="event-grid">
-          {filteredEvents.map(event => {
+          {visibleEvents.map(event => {
             const posterUrl = getEventPosterUrl(event)
             const hasPhotoPoster = posterUrl?.toLowerCase().endsWith('.jpg') ?? false
             const hasArtworkPoster = posterUrl?.toLowerCase().endsWith('.png') ?? false
@@ -183,6 +201,42 @@ export default function Catalog() {
             )
           })}
         </div>
+        {totalPages > 1 && (
+          <nav className="event-pagination" aria-label="Navigasi halaman event">
+            <button
+              type="button"
+              className="event-pagination-arrow"
+              onClick={() => changePage(Math.max(safePage - 1, 1))}
+              disabled={safePage === 1}
+              aria-label="Halaman sebelumnya"
+            >
+              ‹
+            </button>
+            <div className="event-pagination-pages" aria-label={`Halaman ${safePage} dari ${totalPages}`}>
+              {Array.from({ length: totalPages }, (_, index) => index + 1).map(pageNumber => (
+                <button
+                  type="button"
+                  key={pageNumber}
+                  className={`event-pagination-page ${pageNumber === safePage ? 'event-pagination-page-active' : ''}`}
+                  onClick={() => changePage(pageNumber)}
+                  aria-label={`Buka halaman ${pageNumber}`}
+                  aria-current={pageNumber === safePage ? 'page' : undefined}
+                >
+                  {pageNumber}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="event-pagination-arrow"
+              onClick={() => changePage(Math.min(safePage + 1, totalPages))}
+              disabled={safePage === totalPages}
+              aria-label="Halaman berikutnya"
+            >
+              ›
+            </button>
+          </nav>
+        )}
       </section>
     </div>
   )
