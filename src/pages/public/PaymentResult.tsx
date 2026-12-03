@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 
@@ -21,6 +21,7 @@ export default function PaymentResult() {
   const [error, setError] = useState('')
   const [verificationError, setVerificationError] = useState('')
   const [timedOut, setTimedOut] = useState(false)
+  const qrDialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
     if (!orderId) return
@@ -109,11 +110,36 @@ export default function PaymentResult() {
         )}
         {payment?.status === 'pending' && payment.checkout_url && (
           <div className="payment-result-qr">
-            <img src={payment.checkout_url} alt="QRIS pembayaran" />
-            <p>Pindai QR ini dengan aplikasi mobile banking atau e-wallet yang mendukung QRIS.</p>
-            <a href={payment.checkout_url} target="_blank" rel="noreferrer">
-              Buka URL gambar QRIS
-            </a>
+            <button
+              type="button"
+              className="payment-result-qr-trigger"
+              onClick={() => qrDialogRef.current?.showModal()}
+              aria-label="Perbesar QRIS"
+            >
+              <img src={payment.checkout_url} alt="QRIS pembayaran; tekan untuk memperbesar" />
+            </button>
+            <p>Tekan QR untuk memperbesar, lalu pindai dengan aplikasi mobile banking atau e-wallet.</p>
+            <dialog
+              ref={qrDialogRef}
+              className="payment-qr-dialog"
+              aria-labelledby="payment-qr-dialog-title"
+              onClick={event => {
+                if (event.target === event.currentTarget) event.currentTarget.close()
+              }}
+            >
+              <div className="payment-qr-dialog-header">
+                <h2 id="payment-qr-dialog-title">Pindai QRIS</h2>
+                <button
+                  type="button"
+                  className="payment-qr-dialog-close"
+                  onClick={() => qrDialogRef.current?.close()}
+                  aria-label="Tutup QRIS"
+                >
+                  ×
+                </button>
+              </div>
+              <img src={payment.checkout_url} alt="QRIS pembayaran" />
+            </dialog>
           </div>
         )}
         {isPaid && payment && (

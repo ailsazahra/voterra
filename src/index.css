@@ -485,9 +485,15 @@ input:focus-visible {
 .payment-result-summary span { color: #64748b; font-size: 11px; }
 .payment-result-summary strong { max-width: 250px; overflow-wrap: anywhere; color: #0f172a; font-size: 11px; text-align: right; }
 .payment-result-qr { width: min(100%, 320px); margin: 22px auto 0; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; }
+.payment-result-qr-trigger { display: block; width: 100%; border: 0; background: transparent; padding: 0; cursor: zoom-in; }
 .payment-result-qr img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
 .payment-result-qr p { margin: 12px 0; color: #64748b; font-size: 12px; line-height: 1.6; }
-.payment-result-qr a { color: #4338ca; font-size: 11px; font-weight: 800; overflow-wrap: anywhere; }
+.payment-qr-dialog { width: min(calc(100% - 32px), 440px); max-height: calc(100% - 32px); margin: auto; border: 0; border-radius: 20px; padding: 20px; box-shadow: 0 24px 80px rgba(15,23,42,.25); }
+.payment-qr-dialog::backdrop { background: rgba(15,23,42,.72); backdrop-filter: blur(4px); }
+.payment-qr-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.payment-qr-dialog-header h2 { margin: 0; color: #0f172a; font-size: 18px; font-weight: 900; }
+.payment-qr-dialog-close { display: grid; width: 36px; height: 36px; place-items: center; border: 0; border-radius: 10px; background: #f1f5f9; color: #334155; font-size: 24px; cursor: pointer; }
+.payment-qr-dialog > img { display: block; width: min(100%, 380px); max-height: 70vh; margin: 0 auto; aspect-ratio: 1; object-fit: contain; }
 .payment-result-reference { margin-top: 16px; color: #94a3b8; font-size: 10px; }
 .payment-result-link { display: inline-flex; margin-top: 24px; border-radius: 12px; background: #312e81; padding: 12px 18px; color: white; font-size: 12px; font-weight: 900; text-decoration: none; }
 .payment-result-link:hover { background: #4338ca; }
