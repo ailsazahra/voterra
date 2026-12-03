@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import toast from 'react-hot-toast'
 import { supabase } from '../../lib/supabase'
 
 type PaymentStatus = 'pending' | 'paid' | 'failed' | 'simulated'
@@ -21,6 +22,7 @@ export default function PaymentResult() {
   const [error, setError] = useState('')
   const [verificationError, setVerificationError] = useState('')
   const [timedOut, setTimedOut] = useState(false)
+  const [qrCopyFailed, setQrCopyFailed] = useState(false)
   const qrDialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -72,6 +74,18 @@ export default function PaymentResult() {
 
   const isPaid = payment?.status === 'paid'
   const isFailed = payment?.status === 'failed'
+  const copyQrUrl = async () => {
+    if (!payment?.checkout_url) return
+
+    try {
+      await navigator.clipboard.writeText(payment.checkout_url)
+      setQrCopyFailed(false)
+      toast.success('URL QRIS berhasil disalin.')
+    } catch {
+      setQrCopyFailed(true)
+      toast.error('Tidak bisa menyalin otomatis. Salin URL dari kolom yang muncul.')
+    }
+  }
 
   return (
     <div className="payment-result-page">
@@ -119,6 +133,19 @@ export default function PaymentResult() {
               <img src={payment.checkout_url} alt="QRIS pembayaran; tekan untuk memperbesar" />
             </button>
             <p>Tekan QR untuk memperbesar, lalu pindai dengan aplikasi mobile banking atau e-wallet.</p>
+            <button type="button" className="payment-result-copy-qr-url" onClick={() => void copyQrUrl()}>
+              Salin URL QRIS
+            </button>
+            {qrCopyFailed && (
+              <input
+                className="payment-result-qr-url-fallback"
+                type="text"
+                value={payment.checkout_url}
+                readOnly
+                aria-label="URL QRIS untuk disalin manual"
+                onFocus={event => event.currentTarget.select()}
+              />
+            )}
             <dialog
               ref={qrDialogRef}
               className="payment-qr-dialog"
